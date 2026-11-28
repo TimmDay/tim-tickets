@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { useCurrentJog } from '@/lib/CurrentJogContext';
 import { clearCachedPages } from '@/lib/serviceWorker';
 import { ThemeToggle } from './ThemeToggle';
 import { TicketModal } from './TicketModal';
@@ -17,6 +18,7 @@ const TABS = [
 export function AppHeader() {
   const pathname = usePathname();
   const router = useRouter();
+  const { currentJogId } = useCurrentJog();
   const [showCreate, setShowCreate] = useState(false);
 
   async function handleLogout() {
@@ -64,7 +66,13 @@ export function AppHeader() {
         </div>
       </div>
 
-      {showCreate && <TicketModal onClose={() => setShowCreate(false)} onSaved={() => router.refresh()} />}
+      {showCreate && (
+        <TicketModal
+          defaultJogId={currentJogId ?? undefined}
+          onClose={() => setShowCreate(false)}
+          onSaved={() => router.refresh()}
+        />
+      )}
     </header>
   );
 }

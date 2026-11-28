@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { closestCenter, DndContext, DragEndEvent, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { arrayMove } from '@dnd-kit/sortable';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useCurrentJog } from '@/lib/CurrentJogContext';
 import { useEpics } from '@/lib/EpicsContext';
 import { useJogs } from '@/lib/JogsContext';
 import { computePrioritySort, computeReorder } from '@/lib/ordering';
@@ -27,6 +28,7 @@ function formatDate(iso: string | null): string {
 export function JogBoard({ initialTickets }: { initialTickets: Ticket[] }) {
   const { jogs } = useJogs();
   const { epics } = useEpics();
+  const { setCurrentJogId } = useCurrentJog();
   const router = useRouter();
   const searchParams = useSearchParams();
   const [{ tickets, error }, store] = useTicketStore(initialTickets);
@@ -86,6 +88,12 @@ export function JogBoard({ initialTickets }: { initialTickets: Ticket[] }) {
       router.replace('/', { scroll: false });
     }
   }, [jogs, searchParams, router]);
+
+  // Update the CurrentJogContext whenever the selected jog changes, so the AppHeader's
+  // "+ Add" button can default new tickets to this jog.
+  useEffect(() => {
+    setCurrentJogId(selectedJogId === ALL_JOGS_ID ? null : selectedJogId);
+  }, [selectedJogId, setCurrentJogId]);
 
   function handleSelectJog(jogId: string) {
     setSelectedJogId(jogId);

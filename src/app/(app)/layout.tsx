@@ -2,6 +2,7 @@ import { AppFooter } from '@/components/AppFooter';
 import { AppHeader } from '@/components/AppHeader';
 import { BackToTopButton } from '@/components/BackToTopButton';
 import { StaleDataRefresher } from '@/components/StaleDataRefresher';
+import { CurrentJogProvider } from '@/lib/CurrentJogContext';
 import { EpicsProvider } from '@/lib/EpicsContext';
 import { FormDraftsProvider } from '@/lib/formDrafts';
 import { JogsProvider } from '@/lib/JogsContext';
@@ -30,11 +31,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <EpicsProvider initialEpics={epics}>
         <FormDraftsProvider>
           <ShowArchivedProvider>
-            <StaleDataRefresher renderedAt={renderedAt} />
-            <AppHeader />
-            <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-6 lg:min-h-0">{children}</main>
-            <AppFooter />
-            <BackToTopButton />
+            <CurrentJogProvider>
+              <StaleDataRefresher renderedAt={renderedAt} />
+              <AppHeader />
+              <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-6 lg:min-h-0">{children}</main>
+              <AppFooter />
+              <BackToTopButton />
+            </CurrentJogProvider>
           </ShowArchivedProvider>
         </FormDraftsProvider>
       </EpicsProvider>

@@ -1,9 +1,9 @@
 import { ORDER_GAP, Priority } from './types';
 
-const PRIORITY_RANK: Record<Priority | 'none', number> = { high: 0, medium: 1, none: 2, low: 3 };
+const PRIORITY_RANK: Record<Priority | 'none', number> = { high: 0, medium: 1, low: 2, none: 3 };
 
 /**
- * Re-sorts a set of tickets by priority (high, medium, none, low — stable within each group,
+ * Re-sorts a set of tickets by priority (high, medium, low, none — stable within each group,
  * by current `order`) by permuting the `order` values they already hold rather than
  * renumbering from zero. `order` is one global ranking, so a subset (e.g. just the tickets
  * visible on the board) must stay in the same slots relative to every ticket outside it.
